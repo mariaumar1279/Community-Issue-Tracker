@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Community Issue Tracker</title>
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>Community Issue Tracker</h1>
+                <p class="lead">Report and track local issues in your neighbourhood — stored locally in your browser.
+                </p>
+            </div>
+            <div class="muted">Offline demo • no server required</div>
+        </header>
+
+        <div class="layout">
+            <aside class="card">
+                <h2 style="font-size:18px;margin:0 0 12px;font-weight:600">Report an Issue</h2>
+                <form id="issueForm">
+                    <div class="field">
+                        <label for="title">Title</label>
+                        <input id="title" required type="text" placeholder="e.g. Pothole outside 12 Elm Street" />
+                    </div>
+                    <div class="field">
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option>Road / Pothole</option>
+                            <option>Streetlight</option>
+                            <option>Garbage</option>
+                            <option>Water</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="location">Location (address or landmark)</label>
+                        <input id="location" type="text" placeholder="e.g. Opposite Community Park" />
+                    </div>
+                    <div class="field">
+                        <label for="desc">Description</label>
+                        <textarea id="desc" placeholder="Describe the issue in a couple of lines"></textarea>
+                    </div>
+                    <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:12px">
+                        <button type="submit">Submit Issue</button>
+                        <button type="button" id="clearAll" class="btn-ghost">Clear all (local)</button>
+                    </div>
+                </form>
+
+                <hr />
+                <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                        <strong>Filters</strong>
+                        <span class="muted" id="count">0 issues</span>
+                    </div>
+                    <div class="filters" id="statusFilters">
+                        <div class="chip active" data-status="all">All</div>
+                        <div class="chip" data-status="open">Open</div>
+                        <div class="chip" data-status="progress">In Progress</div>
+                        <div class="chip" data-status="resolved">Resolved</div>
+                    </div>
+                    <div style="margin-top:12px">
+                        <input id="search" type="text" placeholder="Search title or location" />
+                    </div>
+                </div>
+            </aside>
+
+            <main>
+                <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                        <h2 style="margin:0;font-size:18px;font-weight:600">Reported Issues</h2>
+                        <div class="muted">Sort by: <select id="sortBy">
+                                <option value="newest">Newest</option>
+                                <option value="oldest">Oldest</option>
+                            </select></div>
+                    </div>
+                    <div class="issues-list" id="issuesList"></div>
+                </div>
+
+                <div id="detailModal" class="modal-backdrop">
+                    <div class="modal" role="dialog" aria-modal="true">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                            <strong id="detailTitle" style="font-size:18px;">Issue</strong>
+                            <div><button class="btn-ghost small" id="closeModal">Close</button></div>
+                        </div>
+                        <div id="detailBody"></div>
+                    </div>
+                </div>
+
+                <footer>
+                    Tip: this demo stores issues in your browser's localStorage. If you want a server-backed version
+                    (with user logins, photos, or maps), I can help convert it.
+                </footer>
+            </main>
+        </div>
+    </div>
+  
+</body>
+<script src="script.js"></script>
+</html>
